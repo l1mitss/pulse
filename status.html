@@ -4,11 +4,11 @@
     <meta charset="utf-8" />
     <title>Pulse · Status</title>
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=e3fbdf8f" />
   </head>
   <body>
     <header>
-      <strong class="brand">Pulse</strong><a href="./">Dashboard</a>
+      <strong class="brand">Pulse</strong><a href="./?v=e3fbdf8f">Dashboard</a>
     </header>
     <main style="max-width: 680px" class="stack">
       <span class="tag" id="mode">Connecting</span>
@@ -16,8 +16,8 @@
       <div id="list" class="stack"></div>
     </main>
     <script type="module">
-      import { subscribe } from "./feed.mjs";
-      import { stats } from "./metrics.mjs";
+      import { subscribe } from "./feed.mjs?v=e3fbdf8f";
+      import { stats } from "./metrics.mjs?v=e3fbdf8f";
       subscribe(({ services, demo, error }) => {
         const $ = (id) => document.getElementById(id);
         $("mode").textContent =

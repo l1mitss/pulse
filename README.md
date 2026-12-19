@@ -2,9 +2,9 @@
 
 Monitor the availability and response times of your own HTTP services. The public dashboard uses simulated checks. A local Node.js server records real health checks in SQLite.
 
-[Open the interactive demo](https://l1mitss.github.io/pulse/) · [Amar Sultan](https://github.com/l1mitss)
+[Open the interactive demo](https://l1mitss.github.io/pulse/?v=e3fbdf8f) · [Amar Sultan](https://github.com/l1mitss)
 
-[![Pulse demo preview](preview.webp)](https://l1mitss.github.io/pulse/)
+[![Pulse demo preview](preview.webp)](https://l1mitss.github.io/pulse/?v=e3fbdf8f)
 
 ## Try it
 

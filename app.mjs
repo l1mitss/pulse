@@ -1,7 +1,7 @@
 const $ = (id) => document.getElementById(id);
 
-import { subscribe, simulate } from "./feed.mjs";
-import { stats, incidents } from "./metrics.mjs";
+import { subscribe, simulate } from "./feed.mjs?v=e3fbdf8f";
+import { stats, incidents } from "./metrics.mjs?v=e3fbdf8f";
 let snapshot, raw;
 const el = (tag, value, cls = "") => {
   const e = document.createElement(tag);
