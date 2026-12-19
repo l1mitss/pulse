@@ -412,3 +412,211 @@ dialog::backdrop {
 .service strong {
   overflow-wrap: anywhere;
 }
+.console {
+  --paper: #f6f7fa;
+  --ink: #1a243a;
+  --muted: #647086;
+  --accent: #2859c8;
+  --line: #e3e6ee;
+  font:
+    14px/1.45 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.console header {
+  background: #fff;
+  width: 100%;
+  height: 65px;
+  padding: 0 28px;
+}
+.console nav {
+  background: #fff;
+  position: absolute;
+  left: 0;
+  top: 65px;
+  width: 202px;
+  padding: 24px 16px;
+  border-right: 1px solid var(--line);
+  min-height: calc(100vh - 65px);
+  display: grid;
+  gap: 7px;
+  align-content: start;
+}
+nav a,
+nav button,
+nav label {
+  padding: 10px;
+  font-size: 13px;
+  text-decoration: none;
+  text-align: left;
+  border: none;
+  border-radius: 7px;
+}
+nav a:hover,
+nav a:first-of-type,
+nav button:hover {
+  background: #eef2ff;
+  color: #234fb4;
+}
+nav b {
+  padding: 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+nav label select {
+  display: block;
+  margin-top: 5px;
+  padding: 5px;
+  width: 78%;
+  display: inline-block;
+}
+.console main,
+.console footer {
+  width: auto;
+  margin: 0 2.5vw 0 calc(202px + 2.5vw);
+}
+.console h1 {
+  font-size: 28px;
+}
+.console h2 {
+  font-size: 17px;
+}
+.console .tag {
+  font: 500 13px system-ui;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.console button,
+.console select {
+  font-size: 13px;
+  border-radius: 7px;
+  padding: 8px 12px;
+}
+.console #simulate {
+  background: #234fb4;
+}
+.console #summary {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 18px 0;
+  background: #fff;
+}
+.console .metric {
+  border-radius: 0;
+  border: none;
+  border-right: 1px solid var(--line);
+  padding: 17px 21px;
+}
+.console .metric b {
+  font-size: 27px;
+  font-weight: 600;
+}
+.metric .tag:before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 8px;
+  border-radius: 2px;
+  background: #099580;
+}
+.metric:nth-child(2) .tag:before {
+  background: #466fea;
+}
+.metric:nth-child(3) .tag:before {
+  background: #9064cf;
+}
+.metric:nth-child(4) .tag:before {
+  background: #f2a52e;
+}
+.console .card {
+  border-radius: 12px;
+  padding: 18px 22px;
+}
+.console .history i {
+  background: #119889;
+}
+.console .history i.slow {
+  background: #efa32d;
+}
+.console .history i.bad {
+  background: #e55743;
+}
+.console .history i.empty {
+  background: #e6e9ee;
+}
+.console .history {
+  height: 24px;
+}
+.console .service {
+  border-top: 1px solid var(--line);
+  padding: 13px 0;
+}
+.console .service:last-child {
+  padding-bottom: 1px;
+}
+#key,
+#distribution {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 10px 0;
+  white-space: pre-wrap;
+}
+.console .event em {
+  color: #087567;
+}
+.console .event em.open {
+  color: #ce371c;
+}
+@media (max-width: 950px) {
+  .console nav {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    min-height: 0;
+    align-items: center;
+    padding: 6px 3vw;
+    border-bottom: 1px solid var(--line);
+  }
+  nav a,
+  nav b,
+  #logLink {
+    display: none;
+  }
+  nav label select {
+    width: auto;
+    margin: 0 4px;
+  }
+  .console main,
+  .console footer {
+    margin: 0 3vw;
+  }
+  .console .metric {
+    padding: 10px;
+  }
+  .console .metric b {
+    font-size: 21px;
+  }
+  .console .card {
+    padding: 14px;
+  }
+  .console nav label {
+    padding: 2px;
+  }
+  .console #summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .console header {
+    padding: 0 12px;
+  }
+  .console .history {
+    gap: 2px;
+  }
+  .console #window {
+    display: none;
+  }
+}

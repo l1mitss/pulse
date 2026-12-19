@@ -10,7 +10,7 @@
     />
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
+  <body class="console" id="overview">
     <header>
       <strong class="brand">Pulse</strong>
       <div class="row">
@@ -18,10 +18,33 @@
         ><a class="link" href="status.html">Status page →</a>
       </div>
     </header>
+    <nav>
+      <b>Workspace</b><a href="#overview">▦ &nbsp; Overview</a
+      ><a href="#monitors">◉ &nbsp; Monitors</a
+      ><a href="#latency">⌁ &nbsp; Latency</a
+      ><button id="logLink">◷ &nbsp; Incident log</button><b>Analysis</b
+      ><label
+        >Window<select id="range">
+          <option>15</option>
+          <option>30</option>
+          <option selected>60</option>
+        </select>
+        checks</label
+      ><label
+        >Slow above<select id="threshold">
+          <option>100</option>
+          <option>150</option>
+          <option selected>200</option>
+          <option>300</option>
+          <option>500</option>
+        </select>
+        ms</label
+      ><button id="download">↓ &nbsp; Snapshot JSON</button>
+    </nav>
     <main>
       <div class="between">
         <div>
-          <h1>Service health</h1>
+          <h1>Overview</h1>
           <p class="muted" id="caption">
             Simulated services · updated every 5 seconds
           </p>
@@ -32,14 +55,20 @@
         </div>
       </div>
       <div id="summary"></div>
-      <section class="card">
+      <section class="card" id="monitors">
         <div class="between">
           <div class="row">
             <h2>Monitors</h2>
             <button id="mapToggle" aria-pressed="false">Network view</button>
           </div>
-          <span class="tag" id="window">Last 60 checks</span>
+          <select id="health" aria-label="Monitor status">
+            <option value="all">All monitors</option>
+            <option value="failed">Down</option>
+            <option value="slow">Slow</option>
+            <option value="ok">Healthy</option></select
+          ><span class="tag" id="window">Last 60 checks</span>
         </div>
+        <div id="key"></div>
         <div id="services"></div>
         <div id="network" hidden>
           <strong>Pulse</strong>
@@ -49,9 +78,10 @@
       <div class="grid">
         <section class="card">
           <div class="between">
-            <h2>Response time</h2>
+            <h2 id="latency">Response time</h2>
             <select id="target" aria-label="Chart service"></select>
           </div>
+          <div id="distribution"></div>
           <svg
             id="chart"
             viewBox="0 0 640 232"

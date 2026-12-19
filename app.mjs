@@ -2,7 +2,7 @@ const $ = (id) => document.getElementById(id);
 
 import { subscribe, simulate } from "./feed.mjs";
 import { stats, incidents } from "./metrics.mjs";
-let snapshot;
+let snapshot, raw;
 const el = (tag, value, cls = "") => {
   const e = document.createElement(tag);
   e.className = cls;
@@ -44,7 +44,20 @@ function paint(state) {
     $("caption").textContent = state.error;
     return;
   }
+  raw = state;
+  const size = +$("range").value,
+    limit = +$("threshold").value;
+  state = {
+    ...state,
+    services: state.services.map((s) => ({
+      ...s,
+      points: s.points.slice(-size),
+    })),
+  };
   snapshot = state;
+  $("window").textContent = "Last " + size + " checks";
+  $("key").textContent = "Healthy   /   Slow > " + limit + " ms   /   Failed";
+
   const { services, demo } = state;
   $("source").textContent = demo ? "Simulation" : "Live monitor";
   $("caption").textContent =
@@ -62,6 +75,11 @@ function paint(state) {
       ["Online", online + " / " + services.length],
       ["Uptime", metrics.uptime],
       ["P95 latency", metrics.p95],
+      [
+        "Slow checks",
+        services.flatMap((s) => s.points).filter((p) => p.ok && p.ms > limit)
+          .length,
+      ],
     ].map(([k, v]) => {
       const m = el("div", "", "metric");
       m.append(el("span", k, "tag"), el("b", v));
@@ -78,9 +96,21 @@ function paint(state) {
     const latest = points.at(-1),
       row = el("div", "", "service"),
       bars = el("div", "", "history");
-    for (let i = points.length - 60; i < points.length; i++) {
+    const status = !latest
+      ? "pending"
+      : !latest.ok
+        ? "failed"
+        : latest.ms > limit
+          ? "slow"
+          : "ok";
+    if ($("health").value !== "all" && $("health").value !== status) continue;
+    for (let i = points.length - size; i < points.length; i++) {
       let point = points[i];
-      const bar = el("i", "", !point ? "empty" : point.ok ? "" : "bad");
+      const bar = el(
+        "i",
+        "",
+        !point ? "empty" : !point.ok ? "bad" : point.ms > limit ? "slow" : "",
+      );
       if (point)
         bar.title =
           stamp(point.t) + " · " + (point.ok ? point.ms + " ms" : "Failed");
@@ -98,6 +128,8 @@ function paint(state) {
     );
     $("services").append(row);
   }
+  if (!$("services").children.length)
+    $("services").append(el("p", "No monitors match this filter.", "muted"));
   const list = incidents(services);
   eventList("events", list.slice(0, 3));
   eventList("log", list);
@@ -107,6 +139,21 @@ function paint(state) {
 function chart() {
   const points =
     snapshot.services.find((s) => s.name === $("target").value)?.points || [];
+  const values = points
+    .filter((p) => p.ok)
+    .map((p) => p.ms)
+    .sort((a, b) => a - b);
+  $("distribution").textContent = values.length
+    ? ["P50", "P90", "P99"]
+        .map(
+          (label, i) =>
+            label +
+            "  " +
+            values[Math.ceil(values.length * [0.5, 0.9, 0.99][i]) - 1] +
+            " ms",
+        )
+        .join("     ·     ")
+    : "No successful checks";
   const max = Math.max(100, ...points.filter((p) => p.ok).map((p) => p.ms));
   const ceil = Math.ceil(max / 100) * 100;
   let svg = "",
@@ -125,7 +172,7 @@ function chart() {
       "</text>";
   }
   points.forEach((p, i) => {
-    let x = 628 - (points.length - i - 1) * 9.6,
+    let x = 628 - (points.length - i - 1) * (568 / (+$("range").value - 1)),
       y = 202 - (184 * p.ms) / ceil;
     if (!p.ok) {
       svg +=
@@ -143,13 +190,13 @@ function chart() {
       x +
       '" cy="' +
       y +
-      '" r="3" fill="#047959"><title>' +
+      '" r="3" fill="#426bdf"><title>' +
       p.ms +
       " ms</title></circle>";
   });
   $("chart").innerHTML =
     svg +
-    '<path stroke="#047959" fill="none" stroke-width="3" d="' +
+    '<path stroke="#426bdf" fill="none" stroke-width="3" d="' +
     path +
     '"/>' +
     (last
@@ -157,7 +204,7 @@ function chart() {
         last[0] +
         '" cy="' +
         last[1] +
-        '" r="6" fill="#047959"/>'
+        '" r="6" fill="#426bdf"/>'
       : "");
 }
 $("history").onclick = () => document.querySelector("dialog").showModal();
@@ -191,9 +238,38 @@ $("target").onchange = () => {
 };
 $("mapToggle").onclick = () => {
   const active = $("network").hidden;
-  $("services").hidden = active;
+  $("services").hidden = $("health").hidden = $("key").hidden = active;
   $("network").hidden = !active;
   $("mapToggle").setAttribute("aria-pressed", active);
   $("mapToggle").textContent = active ? "List view" : "Network view";
+};
+$("logLink").onclick = $("history").onclick;
+for (const k of ["range", "threshold", "health"])
+  $(k).onchange = () => {
+    if (raw) paint(raw);
+  };
+$("download").onclick = () => {
+  if (!snapshot) return;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(
+    new Blob(
+      [
+        JSON.stringify(
+          {
+            captured: new Date(),
+            thresholdMs: +$("threshold").value,
+            checks: +$("range").value,
+            ...snapshot,
+          },
+          null,
+          2,
+        ),
+      ],
+      { type: "application/json" },
+    ),
+  );
+  a.download = "pulse.json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
 subscribe(paint);

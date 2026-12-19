@@ -6,6 +6,10 @@ Monitor the availability and response times of your own HTTP services. The publi
 
 [![Pulse demo preview](preview.webp)](https://l1mitss.github.io/pulse/)
 
+## Try it
+
+Choose the last 15, 30 or 60 checks per service. Adjust the latency threshold to see which monitors exceed it, filter the list by health, and inspect the selected service’s response-time distribution. Download a JSON snapshot of the window for offline analysis. The threshold is local to the dashboard and does not change server alerting.
+
 ## Try an outage
 
 Click **Simulate outage**, inspect the incident log and choose **Recover service**. Switch to network view to select a monitor and inspect its latency chart. Each public demo tab has independent synthetic history. No server or notification provider is connected to the demo.
