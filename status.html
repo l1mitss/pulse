@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Pulse · Status</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <strong class="brand">Pulse</strong><a href="./">Dashboard</a>
+    </header>
+    <main style="max-width: 680px" class="stack">
+      <span class="tag" id="mode">Connecting</span>
+      <h1 id="health">Service status</h1>
+      <div id="list" class="stack"></div>
+    </main>
+    <script type="module">
+      import { subscribe } from "./feed.mjs";
+      import { stats } from "./metrics.mjs";
+      subscribe(({ services, demo, error }) => {
+        const $ = (id) => document.getElementById(id);
+        $("mode").textContent =
+          error ||
+          (demo ? "Simulated data" : "Live checks") + " · last 60 checks";
+        if (error) {
+          $("health").textContent = "Status unavailable";
+          return;
+        }
+        $("health").textContent = services.some((s) => !s.points.length)
+          ? "Waiting for checks"
+          : services.every((s) => s.points.at(-1).ok)
+            ? "All services operational"
+            : "Service disruption";
+        $("list").replaceChildren(
+          ...services.map(({ name, points }) => {
+            const r = document.createElement("div"),
+              v = document.createElement("strong"),
+              p = points.at(-1);
+            r.className = "card between";
+            r.textContent = name;
+            v.textContent =
+              (!p ? "Pending" : p.ok ? "Online" : "Down") +
+              " · " +
+              stats(points).uptime;
+            v.className = "dot " + (!p ? "unknown" : p.ok ? "" : "down");
+            r.append(v);
+            return r;
+          }),
+        );
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Service status</title>
+  <style>
+    body {
+      max-width: 640px;
+      margin: 10vh auto;
+      padding: 20px;
+      background: #f1f5f3;
+      color: #153f34;
+      font: 16px system-ui;
+    }
+    p {
+      padding: 20px;
+      background: white;
+      border-radius: 16px;
+    }
+  </style>
+  <h1>Service status</h1>
+  <main aria-live="polite"></main>
+  <script type="module">
+    const main = document.querySelector("main");
+    async function refresh() {
+      try {
+        const list = await (await fetch("/status.json")).json();
+        main.replaceChildren(
+          ...list.map(({ name, online, uptime }) => {
+            const row = document.createElement("p");
+            row.textContent =
+              name +
+              " · " +
+              (online === null ? "Pending" : online ? "Operational" : "Down") +
+              " · " +
+              uptime +
+              " uptime";
+            return row;
+          }),
+        );
+      } catch {
+        main.textContent = "Status unavailable";
+      }
+    }
+    refresh();
+    setInterval(refresh, 30000);
+  </script>
+</html>

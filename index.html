@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pulse · Service observability</title>
+    <meta
+      name="description"
+      content="Monitor the availability and response times of your own HTTP services. The public dashboard uses simulated checks. A local Node.js server records real health checks in SQLite."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <strong class="brand">Pulse</strong>
+      <div class="row">
+        <span class="tag" id="source">Simulation</span
+        ><a class="link" href="status.html">Status page →</a>
+      </div>
+    </header>
+    <main>
+      <div class="between">
+        <div>
+          <h1>Service health</h1>
+          <p class="muted" id="caption">
+            Simulated services · updated every 5 seconds
+          </p>
+        </div>
+        <div class="row">
+          <button id="history">Incidents</button
+          ><button id="simulate">Simulate outage</button>
+        </div>
+      </div>
+      <div id="summary"></div>
+      <section class="card">
+        <div class="between">
+          <div class="row">
+            <h2>Monitors</h2>
+            <button id="mapToggle" aria-pressed="false">Network view</button>
+          </div>
+          <span class="tag" id="window">Last 60 checks</span>
+        </div>
+        <div id="services"></div>
+        <div id="network" hidden>
+          <strong>Pulse</strong>
+          <div id="nodes"></div>
+        </div>
+      </section>
+      <div class="grid">
+        <section class="card">
+          <div class="between">
+            <h2>Response time</h2>
+            <select id="target" aria-label="Chart service"></select>
+          </div>
+          <svg
+            id="chart"
+            viewBox="0 0 640 232"
+            role="img"
+            aria-label="Response times in milliseconds"
+          ></svg>
+          <div class="between">
+            <small>Earlier</small><small>Latest check</small>
+          </div>
+        </section>
+        <section class="card">
+          <h2>Recent incidents</h2>
+          <div id="events"></div>
+        </section>
+      </div>
+      <dialog>
+        <div class="between">
+          <h2>Incident log</h2>
+          <button id="close">Close</button>
+        </div>
+        <div id="log"></div>
+      </dialog>
+    </main>
+    <footer>
+      <span>Amar Sultan / Pulse</span
+      ><a href="https://github.com/l1mitss/pulse">View source</a>
+    </footer>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>

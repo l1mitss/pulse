@@ -1,0 +1,16 @@
+{
+  "name": "pulse-monitor",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test pulse.test.mjs"
+  },
+  "dependencies": {
+    "nodemailer": "^10.6.8",
+    "ws": "^8.23.4"
+  }
+}
